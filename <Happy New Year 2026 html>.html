@@ -1,0 +1,1008 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Chinese New Year Red Packet</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link href="https://fonts.googleapis.com/css2?family=Ma+Shan+Zheng&family=Noto+Serif+SC:wght@400;700;900&family=Dancing+Script:wght@700&family=Great+Vibes&family=Caveat:wght@700&display=swap" rel="stylesheet">
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+        
+        body {
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            min-height: 100vh;
+            background: linear-gradient(135deg, 
+                #d4af37 0%, 
+                #c19b2a 20%, 
+                #b8860b 40%, 
+                #9c6b08 60%, 
+                #8b0000 100%);
+            padding: 20px;
+            overflow-x: hidden;
+            font-family: 'Noto Serif SC', serif;
+            position: relative;
+        }
+        
+        /* Subtle background pattern */
+        body:before {
+            content: '';
+            position: fixed;
+            top: 0;
+            left: 0;
+            right: 0;
+            bottom: 0;
+            background-image: 
+                radial-gradient(circle at 20% 30%, rgba(212, 175, 55, 0.05) 1px, transparent 1px),
+                radial-gradient(circle at 80% 70%, rgba(139, 0, 0, 0.05) 1px, transparent 1px);
+            background-size: 80px 80px;
+            z-index: -1;
+        }
+        
+        .container {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            width: 100%;
+            max-width: 1300px;
+            gap: 40px;
+            position: relative;
+        }
+        
+        .red-packet-wrapper {
+            display: flex;
+            align-items: flex-start;
+            gap: 40px;
+            position: relative;
+        }
+        
+        /* To/From text positioned as a floating box on right side */
+        .from-to-container {
+            position: absolute;
+            right: -160px;
+            top: 30px;
+            z-index: 10;
+            animation: floatBox 4s ease-in-out infinite;
+        }
+        
+        .from-to {
+            font-family: 'Caveat', cursive;
+            font-weight: 700;
+            background: linear-gradient(145deg, rgba(255, 255, 255, 0.95), rgba(255, 248, 225, 0.95));
+            padding: 20px 25px;
+            border-radius: 12px;
+            border: 5px solid #d4af37;
+            box-shadow: 
+                0 15px 30px rgba(0, 0, 0, 0.3),
+                0 0 50px rgba(212, 175, 55, 0.4),
+                inset 0 0 15px rgba(212, 175, 55, 0.2);
+            line-height: 1;
+            text-align: center;
+            transform: rotate(3deg);
+            min-width: 170px;
+            backdrop-filter: blur(5px);
+        }
+        
+        .from-to-label {
+            font-size: 2.2rem;
+            color: #8b0000;
+            margin-bottom: 6px;
+            text-shadow: 1px 1px 3px rgba(0, 0, 0, 0.1);
+            letter-spacing: 1px;
+        }
+        
+        .recipient-name {
+            font-size: 2.8rem;
+            color: #c62828;
+            margin-bottom: 20px;
+            text-shadow: 1px 1px 3px rgba(0, 0, 0, 0.15);
+            letter-spacing: 1px;
+            position: relative;
+            display: inline-block;
+            padding: 0 10px;
+        }
+        
+        .recipient-name:after {
+            content: '';
+            position: absolute;
+            bottom: -6px;
+            left: 10%;
+            right: 10%;
+            height: 3px;
+            background: linear-gradient(to right, transparent, #d4af37, transparent);
+        }
+        
+        .from-label {
+            font-size: 2rem;
+            color: #8b0000;
+            margin-bottom: 6px;
+            text-shadow: 1px 1px 3px rgba(0, 0, 0, 0.1);
+            letter-spacing: 1px;
+        }
+        
+        .sender-name {
+            font-size: 2.6rem;
+            color: #c62828;
+            text-shadow: 1px 1px 3px rgba(0, 0, 0, 0.15);
+            letter-spacing: 1px;
+            position: relative;
+            display: inline-block;
+            padding: 0 10px;
+        }
+        
+        .sender-name:after {
+            content: '';
+            position: absolute;
+            bottom: -6px;
+            left: 10%;
+            right: 10%;
+            height: 3px;
+            background: linear-gradient(to right, transparent, #d4af37, transparent);
+        }
+        
+        /* Envelope icon */
+        .envelope-icon {
+            font-size: 2.2rem;
+            color: #d4af37;
+            margin-bottom: 12px;
+            display: block;
+        }
+        
+        /* SMALLER red packet */
+        .red-packet {
+            width: 600px;
+            height: 850px;
+            position: relative;
+            box-shadow: 
+                0 25px 50px rgba(0, 0, 0, 0.7),
+                0 0 100px rgba(212, 175, 55, 0.4);
+            border-radius: 15px;
+            overflow: hidden;
+        }
+        
+        /* Enhanced Red packet background */
+        .packet-background {
+            position: absolute;
+            width: 100%;
+            height: 100%;
+            background: 
+                /* Main gradient */
+                linear-gradient(160deg, 
+                    #c62828 0%, 
+                    #b71c1c 20%, 
+                    #a11515 40%, 
+                    #8b0000 60%, 
+                    #6b0000 100%),
+                /* Subtle texture */
+                repeating-linear-gradient(
+                    45deg,
+                    transparent,
+                    transparent 10px,
+                    rgba(212, 175, 55, 0.03) 10px,
+                    rgba(212, 175, 55, 0.03) 20px
+                );
+            border: 20px solid #d4af37;
+            border-radius: 15px;
+            z-index: 1;
+        }
+        
+        /* Intricate gold border pattern */
+        .packet-background:before {
+            content: '';
+            position: absolute;
+            top: 25px;
+            left: 25px;
+            right: 25px;
+            bottom: 25px;
+            border: 10px solid #d4af37;
+            border-radius: 12px;
+            z-index: 1;
+            box-shadow: 
+                inset 0 0 40px rgba(212, 175, 55, 0.5),
+                0 0 40px rgba(212, 175, 55, 0.4);
+        }
+        
+        /* Ornate corner decorations */
+        .packet-background:after {
+            content: '';
+            position: absolute;
+            top: 40px;
+            left: 40px;
+            right: 40px;
+            bottom: 40px;
+            background-image: 
+                /* Top-left ornate corner */
+                radial-gradient(circle at 0% 0%, 
+                    transparent 20px, 
+                    rgba(212, 175, 55, 0.25) 20px, 
+                    rgba(212, 175, 55, 0.25) 35px, 
+                    transparent 35px),
+                /* Top-right ornate corner */
+                radial-gradient(circle at 100% 0%, 
+                    transparent 20px, 
+                    rgba(212, 175, 55, 0.25) 20px, 
+                    rgba(212, 175, 55, 0.25) 35px, 
+                    transparent 35px),
+                /* Bottom-left ornate corner */
+                radial-gradient(circle at 0% 100%, 
+                    transparent 20px, 
+                    rgba(212, 175, 55, 0.25) 20px, 
+                    rgba(212, 175, 55, 0.25) 35px, 
+                    transparent 35px),
+                /* Bottom-right ornate corner */
+                radial-gradient(circle at 100% 100%, 
+                    transparent 20px, 
+                    rgba(212, 175, 55, 0.25) 20px, 
+                    rgba(212, 175, 55, 0.25) 35px, 
+                    transparent 35px);
+            z-index: 1;
+        }
+        
+        /* Traditional Chinese pattern overlay */
+        .pattern-overlay {
+            position: absolute;
+            top: 50px;
+            left: 50px;
+            right: 50px;
+            bottom: 50px;
+            background-image: 
+                url('data:image/svg+xml;utf8,<svg xmlns="http://www.w3.org/2000/svg" width="100" height="100" viewBox="0 0 100 100"><path d="M50,0 C77.614,0 100,22.386 100,50 C100,77.614 77.614,100 50,100 C22.386,100 0,77.614 0,50 C0,22.386 22.386,0 50,0 Z" fill="none" stroke="%23d4af37" stroke-width="0.8" stroke-opacity="0.15"/><path d="M25,25 L75,75 M75,25 L25,75" stroke="%23d4af37" stroke-width="0.6" stroke-opacity="0.1"/></svg>');
+            background-size: 80px 80px;
+            opacity: 0.6;
+            z-index: 1;
+        }
+        
+        /* Chinese character for "fortune" */
+        .chinese-symbol {
+            position: absolute;
+            top: 50%;
+            left: 50%;
+            transform: translate(-50%, -50%);
+            font-size: 300px;
+            font-family: 'Ma Shan Zheng', cursive;
+            color: rgba(255, 215, 0, 0.12);
+            z-index: 1;
+            user-select: none;
+            text-shadow: 
+                0 0 40px rgba(255, 215, 0, 0.25),
+                0 0 80px rgba(255, 215, 0, 0.15);
+        }
+        
+        /* Letter container - Adjusted for smaller packet */
+        .letter-container {
+            position: absolute;
+            width: 86%;
+            height: 88%;
+            top: 6%;
+            left: 7%;
+            perspective: 2000px;
+            z-index: 3;
+        }
+        
+        .letter {
+            width: 100%;
+            height: 100%;
+            position: relative;
+            transform-style: preserve-3d;
+            transition: transform 1.5s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+            cursor: pointer;
+            border-radius: 12px;
+        }
+        
+        .letter.open {
+            transform: rotateY(-180deg);
+        }
+        
+        /* Front of the letter */
+        .letter-front, .letter-back {
+            position: absolute;
+            width: 100%;
+            height: 100%;
+            backface-visibility: hidden;
+            overflow: hidden;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            padding: 40px 35px;
+            border-radius: 12px;
+        }
+        
+        .letter-front {
+            background: 
+                linear-gradient(160deg, #fff9f9 0%, #ffeaea 30%, #ffdbdb 100%),
+                url('data:image/svg+xml;utf8,<svg xmlns="http://www.w3.org/2000/svg" width="100" height="100" viewBox="0 0 100 100"><path d="M50,50 m-40,0 a40,40 0 1,1 80,0 a40,40 0 1,1 -80,0" fill="none" stroke="%23d4af37" stroke-width="0.5" stroke-opacity="0.05"/></svg>');
+            background-size: 70px 70px;
+            color: #8b0000;
+            border: 10px solid #d4af37;
+            box-shadow: 
+                inset 0 0 50px rgba(212, 175, 55, 0.4),
+                0 20px 50px rgba(0, 0, 0, 0.35);
+        }
+        
+        /* Back of the letter */
+        .letter-back {
+            background: 
+                linear-gradient(160deg, #fffaf0 0%, #fff0d6 30%, #ffe8c4 100%),
+                url('data:image/svg+xml;utf8,<svg xmlns="http://www.w3.org/2000/svg" width="80" height="80" viewBox="0 0 80 80"><rect x="10" y="10" width="60" height="60" fill="none" stroke="%238b0000" stroke-width="0.3" stroke-opacity="0.05"/><circle cx="40" cy="40" r="20" fill="none" stroke="%238b0000" stroke-width="0.3" stroke-opacity="0.05"/></svg>');
+            background-size: 50px 50px;
+            color: #8b0000;
+            transform: rotateY(180deg);
+            border: 10px solid #d4af37;
+            box-shadow: 
+                inset 0 0 50px rgba(212, 175, 55, 0.4),
+                0 20px 50px rgba(0, 0, 0, 0.35);
+        }
+        
+        .text-container {
+            z-index: 2;
+            position: relative;
+            text-align: center;
+            width: 100%;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+        }
+        
+        /* Adjusted text sizes for smaller packet - PERFECT FIT */
+        .new-year-text {
+            font-size: 2.5rem;
+            font-weight: 900;
+            text-transform: uppercase;
+            background: linear-gradient(to right, #FFD700, #d4af37, #c19b2a, #FF8C00);
+            -webkit-background-clip: text;
+            background-clip: text;
+            color: transparent;
+            margin-bottom: 15px;
+            text-shadow: 
+                0 4px 12px rgba(255, 215, 0, 0.4),
+                0 8px 20px rgba(212, 175, 55, 0.3);
+            letter-spacing: 2px;
+            font-family: 'Great Vibes', cursive;
+            line-height: 1.2;
+        }
+        
+        .chinese-greeting {
+            font-size: 2.3rem;
+            font-weight: 900;
+            color: #8b0000;
+            font-family: 'Ma Shan Zheng', cursive;
+            text-shadow: 
+                2px 2px 4px rgba(0, 0, 0, 0.2),
+                0 0 15px rgba(139, 0, 0, 0.15);
+            margin-bottom: 15px;
+        }
+        
+        .year-number {
+            font-size: 3.5rem;
+            font-weight: 900;
+            background: linear-gradient(to right, #8b0000, #b71c1c, #c62828, #d32f2f);
+            -webkit-background-clip: text;
+            background-clip: text;
+            color: transparent;
+            line-height: 1;
+            margin-bottom: 25px;
+            text-shadow: 
+                0 4px 12px rgba(139, 0, 0, 0.4),
+                0 8px 20px rgba(198, 40, 40, 0.3);
+            font-family: 'Noto Serif SC', serif;
+        }
+        
+        .greeting {
+            font-size: 1.5rem;
+            color: #8b0000;
+            line-height: 1.4;
+            text-align: center;
+            font-family: 'Noto Serif SC', serif;
+            font-weight: 700;
+            text-shadow: 1px 1px 2px rgba(0, 0, 0, 0.1);
+            margin-bottom: 8px;
+            width: 100%;
+        }
+        
+        /* Compact text for perfect fit */
+        .compact-message {
+            font-size: 1.4rem;
+            color: #8b0000;
+            text-align: center;
+            line-height: 1.3;
+            font-family: 'Great Vibes', cursive;
+            font-weight: 700;
+            text-shadow: 1px 1px 2px rgba(0, 0, 0, 0.1);
+            margin-bottom: 5px;
+            width: 100%;
+        }
+        
+        /* Even more compact for small text */
+        .compact-text {
+            font-size: 1.3rem;
+            color: #8b0000;
+            text-align: center;
+            line-height: 1.2;
+            font-family: 'Noto Serif SC', serif;
+            font-weight: 700;
+            text-shadow: 1px 1px 2px rgba(0, 0, 0, 0.1);
+            margin-bottom: 4px;
+            width: 100%;
+        }
+        
+        .gold-line {
+            width: 85%;
+            height: 3px;
+            background: linear-gradient(to right, 
+                transparent, 
+                rgba(212, 175, 55, 0.6), 
+                #d4af37, 
+                rgba(212, 175, 55, 0.6), 
+                transparent);
+            margin: 12px auto;
+            z-index: 2;
+            position: relative;
+            border-radius: 2px;
+            box-shadow: 0 0 6px rgba(212, 175, 55, 0.4);
+        }
+        
+        /* Very tight gold line for compact spacing */
+        .gold-line-tight {
+            width: 85%;
+            height: 2px;
+            background: linear-gradient(to right, 
+                transparent, 
+                rgba(212, 175, 55, 0.6), 
+                #d4af37, 
+                rgba(212, 175, 55, 0.6), 
+                transparent);
+            margin: 6px auto;
+            z-index: 2;
+            position: relative;
+            border-radius: 1px;
+            box-shadow: 0 0 4px rgba(212, 175, 55, 0.4);
+        }
+        
+        /* Enhanced Open button - smaller */
+        .open-btn {
+            background: linear-gradient(145deg, #c62828, #8b0000, #6b0000);
+            color: #FFD700;
+            border: none;
+            padding: 18px 45px;
+            font-size: 1.8rem;
+            font-family: 'Noto Serif SC', serif;
+            border-radius: 45px;
+            cursor: pointer;
+            box-shadow: 
+                0 12px 25px rgba(0, 0, 0, 0.5),
+                0 0 35px rgba(198, 40, 40, 0.3);
+            transition: all 0.4s ease;
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            font-weight: 700;
+            letter-spacing: 1.5px;
+            border: 4px solid #d4af37;
+            position: relative;
+            z-index: 10;
+            overflow: hidden;
+        }
+        
+        .open-btn:before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: -100%;
+            width: 100%;
+            height: 100%;
+            background: linear-gradient(90deg, 
+                transparent, 
+                rgba(255, 255, 255, 0.2), 
+                transparent);
+            transition: left 0.7s ease;
+        }
+        
+        .open-btn:hover {
+            transform: translateY(-5px) scale(1.05);
+            box-shadow: 
+                0 15px 35px rgba(0, 0, 0, 0.6),
+                0 0 50px rgba(198, 40, 40, 0.4);
+            background: linear-gradient(145deg, #d32f2f, #b71c1c, #8b0000);
+        }
+        
+        .open-btn:hover:before {
+            left: 100%;
+        }
+        
+        .open-btn:active {
+            transform: translateY(-2px) scale(1.02);
+            box-shadow: 
+                0 8px 18px rgba(0, 0, 0, 0.4),
+                0 0 25px rgba(198, 40, 40, 0.2);
+        }
+        
+        .open-btn.open {
+            background: linear-gradient(145deg, #d4af37, #c19b2a, #b8860b);
+            color: #8b0000;
+        }
+        
+        .open-btn.open:hover {
+            background: linear-gradient(145deg, #e6c158, #d4af37, #c19b2a);
+        }
+        
+        /* Enhanced fireworks */
+        .fireworks {
+            position: absolute;
+            width: 100%;
+            height: 100%;
+            top: 0;
+            left: 0;
+            pointer-events: none;
+            z-index: 2;
+        }
+        
+        .firework {
+            position: absolute;
+            width: 6px;
+            height: 6px;
+            border-radius: 50%;
+            box-shadow: 0 0 12px 4px;
+        }
+        
+        /* Enhanced gold coin animation */
+        .gold-coin {
+            position: absolute;
+            font-size: 2.2rem;
+            color: #FFD700;
+            z-index: 2;
+            opacity: 0;
+            text-shadow: 
+                0 0 12px rgba(255, 215, 0, 0.9),
+                0 0 25px rgba(255, 215, 0, 0.5);
+            filter: drop-shadow(0 0 8px rgba(255, 215, 0, 0.6));
+        }
+        
+        /* Enhanced Chinese lanterns */
+        .lantern {
+            position: absolute;
+            font-size: 2.8rem;
+            color: #c62828;
+            z-index: 2;
+            opacity: 0.4;
+            text-shadow: 
+                0 0 12px rgba(198, 40, 40, 0.7),
+                0 0 25px rgba(198, 40, 40, 0.4);
+            filter: drop-shadow(0 0 8px rgba(198, 40, 40, 0.5));
+        }
+        
+        @keyframes float {
+            0%, 100% { 
+                transform: translateY(0) rotate(0deg) scale(1); 
+                opacity: 0.4;
+            }
+            50% { 
+                transform: translateY(-15px) rotate(8deg) scale(1.05); 
+                opacity: 0.6;
+            }
+        }
+        
+        @keyframes floatBox {
+            0%, 100% { 
+                transform: translateY(0) rotate(3deg); 
+            }
+            50% { 
+                transform: translateY(-10px) rotate(5deg); 
+            }
+        }
+        
+        @keyframes glow {
+            0%, 100% { 
+                filter: drop-shadow(0 0 8px rgba(255, 215, 0, 0.6));
+            }
+            50% { 
+                filter: drop-shadow(0 0 15px rgba(255, 215, 0, 0.9));
+            }
+        }
+        
+        @keyframes pulse {
+            0%, 100% { transform: scale(1); opacity: 1; }
+            50% { transform: scale(1.03); opacity: 0.9; }
+        }
+        
+        @media (max-width: 1100px) {
+            .red-packet-wrapper {
+                flex-direction: column;
+                align-items: center;
+                gap: 40px;
+            }
+            
+            .from-to-container {
+                position: relative;
+                right: auto;
+                top: auto;
+                order: 3;
+                margin-top: 40px;
+                animation: none;
+                transform: rotate(0deg);
+            }
+            
+            .red-packet {
+                width: 550px;
+                height: 800px;
+            }
+        }
+        
+        @media (max-width: 700px) {
+            .red-packet {
+                width: 450px;
+                height: 700px;
+            }
+            
+            .new-year-text {
+                font-size: 2.2rem;
+            }
+            
+            .chinese-greeting {
+                font-size: 2rem;
+            }
+            
+            .year-number {
+                font-size: 3rem;
+            }
+            
+            .greeting, .compact-message, .compact-text {
+                font-size: 1.3rem;
+            }
+            
+            .letter-front, .letter-back {
+                padding: 35px 30px;
+            }
+            
+            .from-to-label, .from-label {
+                font-size: 1.8rem;
+            }
+            
+            .recipient-name {
+                font-size: 2.4rem;
+            }
+            
+            .sender-name {
+                font-size: 2.2rem;
+            }
+            
+            .open-btn {
+                padding: 15px 35px;
+                font-size: 1.6rem;
+            }
+        }
+        
+        @media (max-width: 500px) {
+            .red-packet {
+                width: 380px;
+                height: 600px;
+            }
+            
+            .letter-front, .letter-back {
+                padding: 25px 20px;
+            }
+            
+            .new-year-text {
+                font-size: 1.9rem;
+            }
+            
+            .chinese-greeting {
+                font-size: 1.7rem;
+            }
+            
+            .year-number {
+                font-size: 2.6rem;
+            }
+            
+            .greeting, .compact-message, .compact-text {
+                font-size: 1.1rem;
+            }
+            
+            .from-to-label, .from-label {
+                font-size: 1.5rem;
+            }
+            
+            .recipient-name {
+                font-size: 2rem;
+            }
+            
+            .sender-name {
+                font-size: 1.8rem;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <button class="open-btn" id="openBtn">
+            <i class="fas fa-gift"></i> Open Letter
+        </button>
+        
+        <div class="red-packet-wrapper">
+            <div class="red-packet">
+                <div class="packet-background">
+                    <div class="pattern-overlay"></div>
+                    <div class="chinese-symbol">福</div>
+                    
+                    <!-- Decorative lanterns -->
+                    <div class="lantern" style="top: 10%; left: 7%;">🏮</div>
+                    <div class="lantern" style="top: 8%; right: 9%;">🏮</div>
+                    <div class="lantern" style="bottom: 12%; left: 10%;">🏮</div>
+                    <div class="lantern" style="bottom: 10%; right: 7%;">🏮</div>
+                </div>
+                
+                <!-- Letter container -->
+                <div class="letter-container">
+                    <div class="letter" id="letter">
+                        <!-- Front of the letter -->
+                        <div class="letter-front">
+                            <div class="text-container">
+                                <h1 class="new-year-text">สุขสันต์วันปีใหม่</h1>
+                                <div class="year-number">2026!!</div>
+                                <div class="gold-line"></div>
+                                <p class="greeting">ขอให้คุณประสบความเจริญรุ่งเรือง,<br>ความสุข และ โชคลาภ!</p>
+                                <div class="gold-line"></div>
+                                <p class="greeting" style="margin-top: 15px; font-size: 1.4rem;">
+                                    <i class="fas fa-star" style="color: #d4af37; margin: 0 8px;"></i>
+                                    ขอให้ความฝันทุกประการเป็นจริง แล้วก็ขอให้ตั้งใจแบบนี้และพยายามต่อไปนะ
+                                    <i class="fas fa-star" style="color: #d4af37; margin: 0 8px;"></i>
+                                </p>
+                            </div>
+                        </div>
+                        
+                        <!-- Back of the letter (inside message) - PERFECT FIT -->
+                        <div class="letter-back">
+                            <div class="text-container">
+                                <div class="chinese-greeting">新年快乐</div>
+                                <h1 class="new-year-text">Happy New Year!</h1>
+                                <div class="year-number">2026</div>
+                                <div class="gold-line-tight"></div>
+                                
+                                <!-- Perfect fit message -->
+                                <p class="compact-message">
+                                    ขอให้มีความสุขทุกวัน
+                                </p>
+                                <p class="compact-message">
+                                    สุขภาพร่างกายแข็งแรง
+                                </p>
+                                <p class="compact-message">
+                                    ถ้าเจอความลำบากหรือว่าอะไรก็ขอให้ผ่านไปได้อย่างราบรื่น
+                                </p>
+                                <p class="compact-message" style="margin-bottom: 8px;">
+                                    แล้วถ้าซื้อหวยก็ขอให้ถูก
+                                </p>
+                                
+                                <div class="gold-line-tight"></div>
+                                
+                                <!-- Compact quote -->
+                                <p class="compact-text" style="margin-top: 8px; font-style: italic;">
+                                    "เมื่อปีใหม่เริ่มต้นขึ้น
+                                </p>
+                                <p class="compact-text" style="font-style: italic; margin-bottom: 8px;">
+                                    ขอให้พรต่างๆ เพิ่มพูนขึ้นสำหรับคุณ!"
+                                </p>
+                                
+                                <div class="gold-line-tight"></div>
+                                
+                                <!-- Compact closing -->
+                                <p class="compact-message" style="margin-top: 8px;">
+                                    ขอให้โชคดีกับการแข่งขัน
+                                </p>
+                                <p class="compact-message">
+                                    แล้วก็ขอให้โชคดีกับการเรียนด้วย 
+                                </p>
+                                
+                                <!-- Extra spacing -->
+                                <div class="gold-line-tight" style="margin-top: 12px;"></div>
+                                
+                                <!-- Signature -->
+                                <p class="compact-text" style="margin-top: 8px; color: #c62828;">
+                                    ขอให้ปีนี้เป็นปีที่ดีอีกปีนึงนะ
+                                </p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                
+                <!-- Fireworks containers -->
+                <div class="fireworks" id="fireworks"></div>
+                <div class="fireworks" id="fireworks-inside"></div>
+                
+                <!-- Decorative gold coins -->
+                <div class="gold-coin" style="top: 18%; left: 10%;">💰</div>
+                <div class="gold-coin" style="top: 22%; right: 8%;">💰</div>
+                <div class="gold-coin" style="bottom: 25%; left: 12%;">💰</div>
+                <div class="gold-coin" style="bottom: 22%; right: 10%;">💰</div>
+            </div>
+            
+            <!-- To/From text as floating box on right side -->
+            <div class="from-to-container">
+                <div class="from-to">
+                    <div class="envelope-icon">✉️</div>
+                    <div class="from-to-label">ถึง:</div>
+                    <div class="recipient-name">กัปตัน</div>
+                    <div class="from-label">จาก:</div>
+                    <div class="sender-name">จีเวล</div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        // Get elements
+        const letter = document.getElementById('letter');
+        const openBtn = document.getElementById('openBtn');
+        const fireworksContainer = document.getElementById('fireworks');
+        const fireworksInsideContainer = document.getElementById('fireworks-inside');
+        const goldCoins = document.querySelectorAll('.gold-coin');
+        const lanterns = document.querySelectorAll('.lantern');
+        let isOpen = false;
+        
+        // Toggle letter when button is clicked
+        openBtn.addEventListener('click', function() {
+            isOpen = !isOpen;
+            
+            if (isOpen) {
+                letter.classList.add('open');
+                openBtn.innerHTML = '<i class="fas fa-redo"></i> Close Letter';
+                openBtn.classList.add('open');
+                
+                // Create enhanced fireworks when opening the letter
+                createEnhancedFireworks(fireworksInsideContainer, 80);
+                createGoldCoinAnimation();
+            } else {
+                letter.classList.remove('open');
+                openBtn.innerHTML = '<i class="fas fa-gift"></i> Open Letter';
+                openBtn.classList.remove('open');
+                
+                // Create fireworks when closing the letter
+                createEnhancedFireworks(fireworksContainer, 40);
+            }
+        });
+        
+        // Also allow clicking the letter to open/close
+        letter.addEventListener('click', function() {
+            isOpen = !isOpen;
+            
+            if (isOpen) {
+                letter.classList.add('open');
+                openBtn.innerHTML = '<i class="fas fa-redo"></i> Close Letter';
+                openBtn.classList.add('open');
+                
+                // Create enhanced fireworks when opening the letter
+                createEnhancedFireworks(fireworksInsideContainer, 80);
+                createGoldCoinAnimation();
+            } else {
+                letter.classList.remove('open');
+                openBtn.innerHTML = '<i class="fas fa-gift"></i> Open Letter';
+                openBtn.classList.remove('open');
+                
+                // Create fireworks when closing the letter
+                createEnhancedFireworks(fireworksContainer, 40);
+            }
+        });
+        
+        // Animate lanterns with enhanced animation
+        lanterns.forEach((lantern, index) => {
+            // Random float animation with glow
+            const duration = 3500 + Math.random() * 2000;
+            const delay = Math.random() * 1500;
+            
+            lantern.style.animation = `
+                float ${duration}ms ease-in-out ${delay}ms infinite,
+                glow 2000ms ease-in-out ${delay}ms infinite
+            `;
+        });
+        
+        // Create enhanced fireworks animation
+        function createEnhancedFireworks(container, count) {
+            // Clear previous fireworks
+            container.innerHTML = '';
+            
+            // Create new enhanced fireworks
+            for (let i = 0; i < count; i++) {
+                const firework = document.createElement('div');
+                firework.classList.add('firework');
+                
+                // Random position
+                const left = Math.random() * 100;
+                const top = Math.random() * 100;
+                
+                // Enhanced Chinese New Year colors with more variation
+                const colors = [
+                    '#FFD700', '#FFEC8B', '#d4af37', '#c19b2a',
+                    '#c62828', '#b71c1c', '#8b0000',
+                    '#4CAF50', '#2E7D32', '#1B5E20'
+                ];
+                const color = colors[Math.floor(Math.random() * colors.length)];
+                
+                // Apply enhanced styles
+                firework.style.left = `${left}%`;
+                firework.style.top = `${top}%`;
+                firework.style.backgroundColor = color;
+                firework.style.boxShadow = `0 0 15px 6px ${color}`;
+                
+                // Enhanced animation with more stages
+                firework.animate([
+                    { transform: 'scale(0) rotate(0deg)', opacity: 1 },
+                    { transform: 'scale(2) rotate(180deg)', opacity: 0.9 },
+                    { transform: 'scale(0.5) rotate(360deg)', opacity: 0.7 },
+                    { transform: 'scale(0) rotate(540deg)', opacity: 0 }
+                ], {
+                    duration: 1600 + Math.random() * 1000,
+                    delay: Math.random() * 600,
+                    easing: 'cubic-bezier(0.175, 0.885, 0.32, 1.275)'
+                });
+                
+                container.appendChild(firework);
+                
+                // Remove firework after animation
+                setTimeout(() => {
+                    if (firework.parentNode === container) {
+                        container.removeChild(firework);
+                    }
+                }, 2600);
+            }
+        }
+        
+        // Enhanced gold coin animation
+        function createGoldCoinAnimation() {
+            goldCoins.forEach((coin, index) => {
+                // Reset opacity and add glow
+                coin.style.opacity = '0';
+                coin.style.animation = '';
+                
+                // Animate each coin with enhanced effects
+                setTimeout(() => {
+                    coin.animate([
+                        { 
+                            transform: 'scale(0) rotate(0deg)', 
+                            opacity: 0,
+                            filter: 'drop-shadow(0 0 0px rgba(255, 215, 0, 0))'
+                        },
+                        { 
+                            transform: 'scale(1.4) rotate(180deg)', 
+                            opacity: 0.9,
+                            filter: 'drop-shadow(0 0 15px rgba(255, 215, 0, 0.9))'
+                        },
+                        { 
+                            transform: 'scale(1) rotate(360deg)', 
+                            opacity: 1,
+                            filter: 'drop-shadow(0 0 12px rgba(255, 215, 0, 0.7))'
+                        }
+                    ], {
+                        duration: 1000,
+                        fill: 'forwards',
+                        easing: 'cubic-bezier(0.175, 0.885, 0.32, 1.275)'
+                    });
+                }, index * 250);
+                
+                // Make coins twinkle with glow effect
+                setTimeout(() => {
+                    coin.style.animation = `glow 1800ms ease-in-out infinite`;
+                }, index * 250 + 1000);
+            });
+        }
+        
+        // Create occasional enhanced fireworks
+        setInterval(() => {
+            if (!isOpen) {
+                createEnhancedFireworks(fireworksContainer, 12);
+            } else {
+                createEnhancedFireworks(fireworksInsideContainer, 16);
+            }
+        }, 3000);
+        
+        // Initial enhanced fireworks
+        createEnhancedFireworks(fireworksContainer, 20);
+    </script>
+</body>
+</html>
